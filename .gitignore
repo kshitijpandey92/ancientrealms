@@ -1,3 +1,13 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
 # Downloaded Fabric server launcher and runtime data
 /server/*.jar
 /server/libraries/
