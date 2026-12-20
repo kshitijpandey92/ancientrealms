@@ -1,15 +1,16 @@
-# Gradle
-.gradle/
-build/
-
-# IDEs
-.idea/
-*.iml
-.vscode/
-
-# Java
-*.class
-
-# OS
-.DS_Store
-Thumbs.db
+# Downloaded Fabric server launcher and runtime data
+/server/*.jar
+/server/libraries/
+/server/versions/
+/server/world/
+/server/world_nether/
+/server/world_the_end/
+/server/logs/
+/server/crash-reports/
+/server/eula.txt
+/server/server.properties
+/server/ops.json
+/server/whitelist.json
+/server/banned-players.json
+/server/banned-ips.json
+/server/usercache.json

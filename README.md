@@ -1,42 +1,61 @@
-# Ancient Realms — Fabric 26.2
+# Ancient Realms — Fabric Dedicated Server
 
-A clean starter workspace for **Minecraft Java 26.2**, **Fabric Loader**, **Fabric API**, and **Java 25**.
+This repository is now a **Fabric server setup**, not a Minecraft mod-development project.
 
-## Toolchain
+## Pinned versions
 
 | Component | Version |
-|---|---:|
+|---|---|
 | Minecraft | 26.2 |
-| Java toolchain / bytecode | 25 |
-| Fabric Loader | 0.19.5 |
-| Fabric API | 0.161.0+26.2 |
-| Fabric Loom | 1.18.2 (`net.fabricmc.fabric-loom`) |
-| Gradle | 9.7.1 |
+| Fabric Loader | 0.20.1 |
+| Fabric Installer / launcher build | 1.1.2 |
+| Java runtime | 25 |
 
-## Mojang names / mappings note
+Official Fabric server launcher URL:
 
-Minecraft 26.2 ships unobfuscated official Mojang names. The source therefore uses Mojang's names directly; **there is intentionally no `mappings` dependency** and no Yarn dependency. This is the correct 26.2 setup, rather than calling `loom.officialMojangMappings()` (which expects mapping files that this game version does not publish).
+`https://meta.fabricmc.net/v2/versions/loader/26.2/0.20.1/1.1.2/server/jar`
 
-## Build
+The executable server launcher is downloaded into `server/` by the scripts below. The binary JAR and generated server data are intentionally not committed to Git; run the download script to obtain the exact file from Fabric.
 
-Use JDK 25 and Gradle 9.7.1. From the repository root:
+## Windows
 
-```bash
-gradle build
-```
+1. Install a Java 25 runtime and make sure `java -version` works in PowerShell.
+2. Open PowerShell in this repository.
+3. Run:
 
-The GitHub Actions workflow installs the pinned Gradle and JDK versions and runs the same build on pushes and pull requests. The built mod jar is in `build/libs/`.
+   ```powershell
+   .\download-server.ps1
+   ```
 
-## Project layout
+4. Read the [Minecraft EULA](https://aka.ms/MinecraftEULA). If you agree to it, create `server\eula.txt` with this one line:
 
-```text
-src/main/java/com/ancientrealms/AncientRealms.java
-src/main/resources/fabric.mod.json
-build.gradle
-settings.gradle
-gradle.properties
-```
+   ```text
+   eula=true
+   ```
 
-Open the repository as a Gradle project in an IDE configured to use **JDK 25** for Gradle. Run the `build` task.
+5. Start the server:
 
-Made by Kshitij Pandey.
+   ```powershell
+   .\start-server.ps1
+   ```
+
+## Linux / macOS
+
+1. Install a Java 25 runtime and `curl`.
+2. Run `chmod +x download-server.sh start-server.sh`.
+3. Run `./download-server.sh`.
+4. Read the [Minecraft EULA](https://aka.ms/MinecraftEULA). If you agree, create `server/eula.txt` containing `eula=true`.
+5. Run `./start-server.sh`.
+
+## Memory
+
+The launch scripts use a 1 GB initial heap and a 2 GB maximum heap. Change the Java memory flags only if the host has enough RAM for the operating system and other applications too.
+
+## Repository contents
+
+- `fabric-server.json` — exact version and download URL.
+- `download-server.ps1` / `download-server.sh` — fetch the official server launcher.
+- `start-server.ps1` / `start-server.sh` — start it after the EULA has been reviewed and accepted.
+- `.gitignore` — keeps downloaded binaries, worlds, logs, and server data out of Git.
+
+No Gradle, Fabric Loom, Java mod source, or mod-build workflow is included.
